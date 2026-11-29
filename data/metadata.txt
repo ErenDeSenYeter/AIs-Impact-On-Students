@@ -1,0 +1,24 @@
+AI Student Impact dataset
+-
+Data source: Kaggle (link to be added)
+Description: 50'000 student records describing generative-AI use, study habits and academic outcomes over one semester.
+Rows: 50'000 | Columns: 16 | Missing values: none | Duplicates: none
+
+Student_ID                  unique identifier
+Major_Category              STEM, Business, Humanities, Medical, Arts
+Year_of_Study               Freshman, Sophomore, Junior, Senior, Graduate
+Pre_Semester_GPA            GPA before the semester (0-4)
+Weekly_GenAI_Hours          hours per week using generative AI tools (0-40; 448 students at exactly 40)
+Primary_Use_Case            Debugging/Troubleshooting, Copywriting/Drafting, Ideation, Summarizing_Reading, Direct_Answer_Generation
+Prompt_Engineering_Skill    Beginner, Intermediate, Advanced (self-reported)
+Tool_Diversity              number of different AI tools used (1-5)
+Paid_Subscription           True / False
+Traditional_Study_Hours     hours per week of study without AI
+Perceived_AI_Dependency     1-10
+Institutional_Policy        Strict_Ban, Allowed_With_Citation, Actively_Encouraged
+Anxiety_Level_During_Exams  1-10
+Post_Semester_GPA           GPA after the semester (0-4)
+Skill_Retention_Score       0-100
+Burnout_Risk_Level          Low, Medium, High
+
+processed/                  aggregated tables behind each visualization (tab-separated)
