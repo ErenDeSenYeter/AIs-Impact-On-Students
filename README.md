@@ -108,6 +108,3 @@ Line with interquartile band. Retention stays between 75 and 77 up to about 22 h
 - Average retention scores are around 75–77 through the 20–22 hour band and are lower in the heavier-use bands.
 - In the 30–40 hour band, getting direct answers has the lowest average retention among the five use cases.
 - Prompt-engineering skill and using more tools go together with higher retention.
-
-## Possible next steps
-Explore weekly hours and perceived AI dependency, examine institutional policy alongside anxiety and burnout, and compare these illustrative patterns with observed student data.
