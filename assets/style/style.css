@@ -8,7 +8,7 @@ body {
 	background-color: #fbfbfb;
 	margin:  0;
 	font-size: 16px;
-	font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	font-family: Arial, sans-serif;
 }
 
 /* ---- overal layout  -----*/
@@ -402,6 +402,55 @@ figcaption {
 	color: var(--ink-2);
 }
 
+/* ---- project reading width and full-width charts ---- */
+
+.data-story > header,
+.data-story > article,
+.data-story > footer section {
+	width: min(90%, 760px);
+	margin-inline: auto;
+}
+.data-story > header h1 {
+	font-size: clamp(2rem, 5vw, 3.25rem);
+}
+.data-story > header h2 {
+	font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+}
+.data-story article p {
+	font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+	line-height: 1.55;
+}
+.data-story figure.figure {
+	width: min(1060px, 92vw);
+	margin-inline: 50% 0;
+	transform: translateX(-50%);
+}
+.data-story figcaption {
+	font-size: 1rem;
+	line-height: 1.4;
+}
+.chart-scroll {
+	overflow-x: auto;
+}
+.chart-scroll:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+.chart-scroll .dataviz {
+	min-width: 820px;
+}
+.chart-scroll .dataviz-compact {
+	min-width: 530px;
+	max-width: 760px;
+	margin-inline: auto;
+}
+.chart-scroll object[data$="viz_01.svg"] { aspect-ratio: 1000 / 600; }
+.chart-scroll object[data$="viz_02.svg"] { aspect-ratio: 1000 / 560; }
+.chart-scroll object[data$="viz_03.svg"] { aspect-ratio: 1000 / 505; }
+.chart-scroll object[data$="viz_04.svg"] { aspect-ratio: 1000 / 475; }
+
+.chart-scroll object[data$="viz_05.svg"] { aspect-ratio: 600 / 486; }
+
 /* ---- toggle buttons (template DV 1 / DV 2) ---- */
 
 .toggle {
@@ -497,4 +546,12 @@ figcaption {
 	.persona dl { grid-template-columns: 1fr; gap: 0.2rem; }
 	.persona dd { margin-bottom: 0.6rem; }
 	.rq ol, .rq_grid ol { font-size: 1rem; }
+}
+
+.data-story .download_small {
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+}
+.data-story .download_small div {
+	margin-right: 0;
 }

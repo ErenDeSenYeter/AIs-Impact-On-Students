@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d" font-family="Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d" font-family="Arial, sans-serif">
 <title id="t">Skill retention by weekly hours of generative AI use</title>
-<desc id="d">Line chart. Average skill retention stays around 76-77 up to about 18 hours per week, then falls to about 62 at 38-40 hours per week.</desc>
+<desc id="d">Line chart. Average skill retention is about 75–77 through the 20–22 hour group, then falls to 65.1 in the 38–40 hour group.</desc>
 <style>
-  text { fill: #191919; font-size: 15px; }
+  text { fill: #191919; font-size: 17px; }
   .muted { fill: #666666; }
-  .small { font-size: 13px; }
-  .tiny { font-size: 12px; }
+  .small { font-size: 15px; }
+  .tiny { font-size: 14px; }
   .bold { font-weight: 700; }
   .grid { stroke: #e3e3e3; stroke-width: 1; }
   .axis { stroke: #bdbdbd; stroke-width: 1; }
@@ -15,7 +15,7 @@
   .pt .hit { fill: transparent; }
 </style>
 <rect width="1000" height="560" fill="#fbfbfb"/>
-<text x="70" y="34" class="bold" style="font-size:20px">Retention holds steady, then drops after ~20 hours a week</text>
+<text x="70" y="34" class="bold" style="font-size:24px">Retention holds steady, then drops after ~20 hours a week</text>
 <text x="70" y="60" class="muted">Average skill retention score (0–100) by weekly hours of generative AI use, 2-hour groups</text>
 <line x1="70" x2="96" y1="83" y2="83" stroke="#257de0" stroke-width="2"/><text x="104" y="88" class="small">Average score</text><rect x="220" y="76" width="26" height="14" rx="3" fill="#cce3fd"/><text x="254" y="88" class="small">Middle 50% of students</text>
 <line class="grid" x1="70" x2="960" y1="480.0" y2="480.0"/><text x="60" y="485.0" text-anchor="end" class="muted small">40</text>

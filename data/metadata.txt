@@ -1,7 +1,11 @@
 AI Student Impact dataset
 -
-Data source: Kaggle (link to be added)
-Description: 50'000 student records describing generative-AI use, study habits and academic outcomes over one semester.
+Data source: Impact of Ai on Students by Lavesh Jadon, Kaggle, version 1
+Source URL: https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students
+Provenance: https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students/provenance (synthetically generated student profiles)
+License: CC0 (Public Domain), as listed on Kaggle
+Original file: ai_student_impact_dataset (1).csv (renamed locally, byte-identical)
+Description: 50'000 synthetic student records describing generative-AI use, study habits and academic outcomes over one semester.
 Rows: 50'000 | Columns: 16 | Missing values: none | Duplicates: none
 
 Student_ID                  unique identifier

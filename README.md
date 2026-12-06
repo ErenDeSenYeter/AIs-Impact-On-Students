@@ -4,17 +4,17 @@ Teacher Giovanni Profeta
 
 
 # Smart Shortcut or Burnout Route?
-Authors: [Eren Arisoy](https://github.com/)
+Authors: [Eren Arisoy](https://github.com/ErenDeSenYeter)
 
-[Smart Shortcut or Burnout Route?](https://dataviz-supsi.github.io/dataviz-template/)
+[Smart Shortcut or Burnout Route?](https://erendesenyeter.github.io/AIs-Impact-On-Students/)
 
 
 ## Abstract
-Generative AI has become part of everyday studying. Using a dataset of 50,000 student records, this project shows how weekly hours of AI use relate to burnout risk and skill retention, and how the way students use AI changes the outcome. Burnout risk rises with every extra hour, from 9% at high risk among light users to 90% among the heaviest users. Skill retention stays stable up to about 20 hours a week and then drops, most sharply for students who mainly use AI to get direct answers. Students with advanced prompt-engineering skills retain more in every use case.
+This project explores weekly generative AI use, burnout risk and skill retention across 50,000 synthetic student profiles. The share classified at high burnout risk rises from 8.9% in the 0–2 hour band to 89.8% in the 30–40 hour band. Average retention scores vary across hour bands, use cases and levels of prompting experience.
 
 
 ## Introduction
-**Communication goal.** We want to help university students understand at what point heavy generative-AI use stops paying off and starts to come with burnout and weaker learning, and that *how* they use AI matters as much as *how much*.
+**Communication goal.** We want to help university students explore how the amount and purpose of generative AI use relate to burnout risk and learning in this simulated dataset.
 
 **Target audience.**
 - **Name / role:** Lena, 21, second-year bachelor student.
@@ -29,24 +29,20 @@ Generative AI has become part of everyday studying. Using a dataset of 50,000 st
 *Overview visualization*
 1. How does burnout risk change as weekly AI hours increase?
 2. Is there a usage level beyond which skill retention starts to drop?
-3. How does perceived AI dependency grow with weekly hours?
 
 *Detail visualization*
 1. Which ways of using AI keep skill retention high at heavy usage, and which collapse?
-2. Does prompt-engineering skill change skill retention within each use case?
-3. Is the institution's AI policy linked to exam anxiety and burnout?
+2. How does average skill retention vary by prompting experience within each use case?
 
 
 ## Data sources
-The main source is the AI Student Impact dataset (Kaggle, *link to be added*): 50,000 rows and 16 columns covering study field, year, GPA before and after the semester, weekly AI hours, main use case, prompt-engineering skill, number of tools, paid subscription, traditional study hours, perceived AI dependency, institutional AI policy, exam anxiety, skill retention and burnout risk. There are no missing values and no duplicates.
+The main source is [*Impact of Ai on Students*](https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students) by Lavesh Jadon (Kaggle, version 1, CC0): 50,000 rows and 16 columns covering study field, year, GPA before and after the semester, weekly AI hours, main use case, prompt-engineering skill, number of tools, paid subscription, traditional study hours, perceived AI dependency, institutional AI policy, exam anxiety, skill retention and burnout risk. There are no missing values and no duplicates.
 
-The dataset does not document how it was collected and some relationships are unusually clean, so it may be simulated. Results are presented as illustrative associations, not causal effects.
-
-[Main datasource](#) *(Kaggle link to be added)*
+The project CSV is byte-identical to Kaggle’s original file, renamed locally. The data are described as synthetic in the [provenance documentation](https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students/provenance). The charts illustrate patterns in simulated records. They cannot establish prevalence among university students, safe usage thresholds or causal effects.
 
 
 ## Data pre-processing
-Weekly AI hours were grouped into seven bands (0–2, 2–5, 5–10, 10–15, 15–20, 20–30, 30–40) and, for the line chart, into 2-hour steps. Shares and averages were computed per group with pandas, and every group was checked to contain at least 200 students. 448 students report exactly 40 hours, which looks like a cap.
+Weekly AI hours were grouped into seven bands (0–2, 2–5, 5–10, 10–15, 15–20, 20–30, 30–40) and, for the line chart, into 2-hour steps. Shares and averages were computed per group with pandas, and every group was checked to contain at least 200 students. 448 synthetic records have exactly 40 hours, the upper limit in the file.
 
 ```Python
 import pandas as pd
@@ -65,27 +61,42 @@ All charts are generated with `python3 scripts/make_charts.py`; the aggregated t
 
 
 ## Data visualizations
-The page has one overview visualization (two views, switched with buttons) and two detail visualizations.
+The page opens with weekly usage, continues with two detail visualizations and ends with an overview that switches between retention and burnout.
 
-### 1. Burnout risk by weekly AI hours (overview)
-100% stacked columns. The share of students at high burnout risk grows from 9% (0–2 h) to 34% (10–15 h) and 90% (30–40 h).
+### Introduction. Weekly AI use among students
+Horizontal bars show each band’s share of all 50,000 records, with exact counts at right. Together, the first three bands account for 69.5% of the dataset.
 
-[<img src="assets/images/viz_01.png" width="800" alt="Burnout risk by weekly AI hours">](assets/dataviz/viz_01.svg)
+[<img src="assets/images/viz_05.png" width="800" alt="Weekly AI use among students">](assets/dataviz/viz_05.svg)
 
-### 2. Skill retention by weekly AI hours (overview, second view)
-Line with interquartile band. Retention stays between 75 and 77 up to about 22 hours a week, then falls to around 65–67.
+[Protocol](assets/dataviz/protocols/05/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
 
-[<img src="assets/images/viz_02.png" width="800" alt="Skill retention by weekly AI hours">](assets/dataviz/viz_02.svg)
-
-### 3. Skill retention by use case and weekly AI hours (detail)
+### 1. Skill retention by use case and weekly AI hours (detail)
 Heatmap. At 30–40 hours, debugging users still score 70 while direct-answer users fall to 46.
 
 [<img src="assets/images/viz_03.png" width="800" alt="Skill retention by use case and hours">](assets/dataviz/viz_03.svg)
 
-### 4. Skill retention by use case and prompt skill (detail)
-Dumbbell chart. Advanced users retain 8–9 points more than beginners; for debugging the gap is 17.5 points.
+[Protocol](assets/dataviz/protocols/03/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
+### 2. Skill retention by use case and prompt skill (detail)
+Dumbbell chart. The advanced group averages 8–9 points more than beginners in four use cases. For debugging, the gap is 17.5 points.
 
 [<img src="assets/images/viz_04.png" width="800" alt="Skill retention by use case and prompt skill">](assets/dataviz/viz_04.svg)
+
+[Protocol](assets/dataviz/protocols/04/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
+### 3. Skill retention by weekly AI hours (overview, first view)
+Line with interquartile band. Retention stays between 75 and 77 up to about 22 hours a week, then falls to around 65–67.
+
+[<img src="assets/images/viz_02.png" width="800" alt="Skill retention by weekly AI hours">](assets/dataviz/viz_02.svg)
+
+[Protocol](assets/dataviz/protocols/02/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
+### 4. Burnout risk by weekly AI hours (overview, second view)
+100% stacked columns. The share of students at high burnout risk grows from 9% (0–2 h) to 34% (10–15 h) and 90% (30–40 h).
+
+[<img src="assets/images/viz_01.png" width="800" alt="Burnout risk by weekly AI hours">](assets/dataviz/viz_01.svg)
+
+[Protocol](assets/dataviz/protocols/01/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
 
 ### Low-fidelity sketches
 [<img src="assets/images/sketches/sketch_01_overview.png" width="400" alt="Sketch 1">]()
@@ -93,7 +104,10 @@ Dumbbell chart. Advanced users retain 8–9 points more than beginners; for debu
 
 
 ## Key findings
-- Burnout risk rises steadily with weekly AI hours; there is no safe plateau.
-- Skill retention is stable up to about 20 hours a week and drops beyond it.
-- Below 15 hours the use case hardly matters; above it, getting direct answers is by far the weakest habit.
+- The share of simulated profiles at high burnout risk rises across successive hour bands.
+- Average retention scores are around 75–77 through the 20–22 hour band and are lower in the heavier-use bands.
+- In the 30–40 hour band, getting direct answers has the lowest average retention among the five use cases.
 - Prompt-engineering skill and using more tools go together with higher retention.
+
+## Possible next steps
+Explore weekly hours and perceived AI dependency, examine institutional policy alongside anxiety and burnout, and compare these illustrative patterns with observed student data.

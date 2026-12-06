@@ -1,10 +1,11 @@
 """
-Builds the four SVG charts used on the project page from the raw dataset.
+Builds the five SVG charts used on the project page from the raw dataset.
 
 Run from the project root:
     python3 scripts/make_charts.py
 
 Outputs:
+    assets/dataviz/viz_05.svg  number of records by weekly GenAI hours (horizontal bars)
     assets/dataviz/viz_01.svg  burnout risk by weekly GenAI hours (100% stacked columns)
     assets/dataviz/viz_02.svg  skill retention by weekly GenAI hours (line + IQR band)
     assets/dataviz/viz_03.svg  skill retention by use case x weekly hours (heatmap)
@@ -22,7 +23,7 @@ PROC = os.path.join(ROOT, "data", "processed")
 os.makedirs(PROC, exist_ok=True)
 
 # ---------------------------------------------------------------- style
-FONT = "Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+FONT = "Arial, sans-serif"
 INK = "#191919"
 INK2 = "#666666"
 GRID = "#e3e3e3"
@@ -58,10 +59,10 @@ def svg_open(w, h, title, desc, extra_css=""):
 <title id="t">{title}</title>
 <desc id="d">{desc}</desc>
 <style>
-  text {{ fill: {INK}; font-size: 15px; }}
+  text {{ fill: {INK}; font-size: 17px; }}
   .muted {{ fill: {INK2}; }}
-  .small {{ font-size: 13px; }}
-  .tiny {{ font-size: 12px; }}
+  .small {{ font-size: 15px; }}
+  .tiny {{ font-size: 14px; }}
   .bold {{ font-weight: 700; }}
   .grid {{ stroke: {GRID}; stroke-width: 1; }}
   .axis {{ stroke: #bdbdbd; stroke-width: 1; }}
@@ -111,7 +112,7 @@ css = """  svg:hover .col { opacity: .4; }
 s = svg_open(W, H, "Burnout risk by weekly hours of generative AI use",
              "100% stacked columns. Share of students at high burnout risk rises from 9% "
              "at 0-2 hours per week to 90% at 30-40 hours per week.", css)
-s += f'<text x="{L}" y="34" class="bold" style="font-size:20px">The more hours with AI, the higher the burnout risk</text>\n'
+s += f'<text x="{L}" y="34" class="bold" style="font-size:24px">The more hours with AI, the higher the burnout risk</text>\n'
 s += f'<text x="{L}" y="60" class="muted">Share of students by burnout risk level, grouped by weekly hours spent using generative AI</text>\n'
 # legend
 lx = L
@@ -167,9 +168,9 @@ css = """  .pt circle { transition: r .12s; }
   .pt:hover circle { r: 7px; }
   .pt .hit { fill: transparent; }"""
 s = svg_open(W, H, "Skill retention by weekly hours of generative AI use",
-             "Line chart. Average skill retention stays around 76-77 up to about 18 hours per week, "
-             "then falls to about 62 at 38-40 hours per week.", css)
-s += f'<text x="{L}" y="34" class="bold" style="font-size:20px">Retention holds steady, then drops after ~20 hours a week</text>\n'
+             "Line chart. Average skill retention is about 75–77 through the 20–22 hour group, "
+             "then falls to 65.1 in the 38–40 hour group.", css)
+s += f'<text x="{L}" y="34" class="bold" style="font-size:24px">Retention holds steady, then drops after ~20 hours a week</text>\n'
 s += f'<text x="{L}" y="60" class="muted">Average skill retention score (0–100) by weekly hours of generative AI use, 2-hour groups</text>\n'
 s += f'<line x1="{L}" x2="{L + 26}" y1="83" y2="83" stroke="{BLUE}" stroke-width="2"/><text x="{L + 34}" y="88" class="small">Average score</text>'
 s += f'<rect x="{L + 150}" y="76" width="26" height="14" rx="3" fill="{BLUE_BAND}"/><text x="{L + 184}" y="88" class="small">Middle 50% of students</text>\n'
@@ -223,7 +224,7 @@ def div(v):
 
 
 W, H = 1000, 505
-L, R, T, B = 230, 30, 160, 80
+L, R, T, B = 250, 30, 160, 80
 pw = W - L - R
 cw = pw / len(BIN_LABELS)
 chh = 52
@@ -233,8 +234,8 @@ css = """  svg:hover .row { opacity: .35; }
 s = svg_open(W, H, "Skill retention by main AI use case and weekly hours",
              "Heatmap. Students who mainly use AI to get direct answers drop to a retention score of 46 "
              "at 30-40 hours per week; students who use it for debugging stay highest at every level.", css)
-s += f'<text x="20" y="34" class="bold" style="font-size:20px">How students use AI matters once usage gets heavy</text>\n'
-s += f'<text x="20" y="60" class="muted">Average skill retention score by main AI use case and weekly hours. Colour shows the difference from the all-student average ({overall:.1f}).</text>\n'
+s += f'<text x="20" y="34" class="bold" style="font-size:24px">How students use AI matters once usage gets heavy</text>\n'
+s += f'<text x="20" y="60" class="muted">Mean retention by use case and weekly hours. Colour shows the difference from the overall mean ({overall:.1f}).</text>\n'
 # legend: gradient bar
 gx, gy, gw = 20, 80, 260
 s += ('<defs><linearGradient id="divg" x1="0" x2="1">'
@@ -261,7 +262,7 @@ for i, uc in enumerate(heat.index):
     s += "</g>\n"
 yb = T + len(heat) * chh
 s += f'<text x="{L + pw / 2}" y="{yb + 34}" text-anchor="middle" class="muted">Weekly hours using generative AI tools</text>\n'
-s += f'<text x="20" y="{H - 14}" class="tiny muted">Rows sorted by retention at 30–40 h/week. Each cell averages 206 to 3'060 students.</text>\n'
+s += f'<text x="20" y="{H - 14}" class="tiny muted">Rows sorted by retention at 30–40 h/week. Each cell averages 206 to 3,060 students.</text>\n'
 write("viz_03.svg", s)
 
 # ================================================================ VIZ 04
@@ -276,7 +277,7 @@ out.index = [USE_LABEL[i] for i in out.index]
 out.to_csv(os.path.join(PROC, "viz_04_retention_usecase_skill.tsv"), sep="\t")
 
 W, H = 1000, 475
-L, R, T, B = 230, 110, 140, 70
+L, R, T, B = 250, 110, 140, 70
 pw = W - L - R
 rh = 56
 xmin, xmax = 65, 92
@@ -288,7 +289,7 @@ css = """  svg:hover .row { opacity: .35; }
 s = svg_open(W, H, "Skill retention by main AI use case and prompt-engineering skill",
              "Dumbbell chart. Advanced prompt engineers retain more than beginners in every use case; "
              "the gap is largest for debugging (88 vs 71).", css)
-s += f'<text x="20" y="34" class="bold" style="font-size:20px">Skilled users retain more — especially when debugging</text>\n'
+s += f'<text x="20" y="34" class="bold" style="font-size:24px">Skilled users retain more — especially when debugging</text>\n'
 s += f'<text x="20" y="60" class="muted">Average skill retention score by main AI use case and self-reported prompt-engineering skill</text>\n'
 lx = 20
 for lvl in ["Beginner", "Intermediate", "Advanced"]:
@@ -312,6 +313,43 @@ for i, uc in enumerate(db.index):
             s += f'<text x="{X(r[lvl]):.1f}" y="{yc - 16}" text-anchor="middle" class="small">{r[lvl]:.0f}</text>'
 s += f'<text x="{L + pw / 2}" y="{T + len(db) * rh + 34}" text-anchor="middle" class="muted">Skill retention score (axis starts at {xmin})</text>\n'
 write("viz_04.svg", s)
+
+# ================================================================ VIZ 05
+W, H = 600, 486
+L, R, T = 115, 433, 116
+row_height = 43
+axis_max = 25
+axis_y = T + len(burn_n) * row_height
+total = int(burn_n.sum())
+share = burn_n / total * 100
+css = """  svg:has(.usage-row:hover) .usage-row:not(:hover),
+  svg:has(.usage-row:focus-visible) .usage-row:not(:focus-visible) { opacity: .4; }
+  .usage-row:focus-visible .usage-bar { stroke: #191919; stroke-width: 2; }"""
+s = svg_open(W, H, "Weekly AI use among students",
+             "Horizontal bars show each band's percentage of all 50,000 records. "
+             "The first three bands are highlighted and exact counts appear on the right.", css)
+s += '<text x="18" y="35" class="bold" style="font-size:25px">Weekly AI use among students</text>\n'
+s += f'<text x="18" y="64" class="muted" style="font-size:17px">Share by hours per week · {fmt(total)} records</text>\n'
+s += '<text x="18" y="99" class="small bold">Hours/week</text>\n'
+s += '<text x="577" y="99" class="small bold" text-anchor="end">Records</text>\n'
+for tick in range(0, axis_max + 1, 5):
+    x = L + (R - L) * tick / axis_max
+    s += f'<line class="{"axis" if tick == 0 else "grid"}" x1="{x}" x2="{x}" y1="{T}" y2="{axis_y}"/>'
+    s += f'<text x="{x}" y="{axis_y + 23}" text-anchor="middle" class="small muted">{tick}%</text>\n'
+for i, (band, count) in enumerate(burn_n.items()):
+    y = T + i * row_height + 8
+    pct = share.loc[band]
+    width = (R - L) * pct / axis_max
+    fill = "#225c9f" if i < 3 else "#8b98a7"
+    label = f"{band} hours/week · {pct:.1f}% of all records ({fmt(count)} records)"
+    s += f'<g class="usage-row mark" tabindex="0" aria-label="{label}"><title>{label}</title>'
+    s += f'<rect x="10" y="{y - 8}" width="580" height="{row_height}" fill="transparent"/>'
+    s += f'<text x="18" y="{y + 19}" style="font-size:17px">{band}</text>'
+    s += f'<rect x="{L}" y="{y}" width="{width:.1f}" height="26" rx="2" fill="{fill}" class="usage-bar"/>'
+    s += f'<text x="{L + width + 8:.1f}" y="{y + 19}" class="bold">{pct:.1f}%</text>'
+    s += f'<text x="577" y="{y + 19}" text-anchor="end" class="muted">{fmt(count)}</text></g>\n'
+s += f'<text x="{(L + R) / 2}" y="{axis_y + 50}" text-anchor="middle" class="muted">Share of all dataset records</text>\n'
+write("viz_05.svg", s)
 
 print("charts written; overall mean retention", round(overall, 2))
 print(burn_pct.round(1))

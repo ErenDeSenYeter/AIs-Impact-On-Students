@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="utf-8">
 		<title>Smart Shortcut or Burnout Route? | Data visualization course</title>
-		<meta name="description" content="How 50,000 students' generative-AI habits relate to burnout risk and skill retention.">
-		<meta name="author" content="Author n. 1, Author n. 2, Author n. 3">
+		<meta name="description" content="Weekly AI use, burnout risk and skill retention in 50,000 simulated student records.">
+		<meta name="author" content="Eren Arisoy">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<!-- allow webpage to be run in full-screen mode -->
 		<meta name="mobile-web-app-capable" content="yes">
@@ -15,10 +15,6 @@
 		<meta name="apple-mobile-web-app-status-bar-style" content="black"> <!-- iOS Safari -->
 		<link type="text/css" rel="stylesheet" href="assets/style/style.css">
 		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
-
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 		<script src="assets/script/script.js" defer></script>
 	</head>
@@ -33,11 +29,10 @@
 				</div>
 			</nav>
 		</div>
-		<main>
+		<main class="data-story">
 			<header>
-				<p class="kicker"></p>
 				<h1>Smart Shortcut or Burnout Route?</h1>
-				<h2>How 50,000 student's generative-AI habits relate to burnout risk and to how much they actually retain</h2>
+				<h2>How generative AI use relates to burnout risk and skill retention in 50,000 simulated student profiles</h2>
 				<h3>Eren Arisoy</h3>
 			</header>
 
@@ -57,53 +52,32 @@
 				<section>
 					<div id="abstract">
 						<p>
-							We want to help university students understand at what point heavy generative-AI use stops paying off and starts to come with burnout and weaker learning, and to show that <em>how</em> they use AI matters as much as <em>how much</em>.
+							We want to help university students explore how the amount and purpose of generative AI use relate to burnout risk and learning in this simulated dataset.
 						</p>
 					</div>
 					<p>
-						Generative AI has become part of everyday studying: students use it to draft texts, summarise readings, debug code or simply get the answer. This project looks at a dataset of 50'000 student records to ask a practical question: is there a healthy amount of AI use, and does the way you use it change the outcome?
+						Generative AI has become part of everyday studying: students use it to draft texts, summarise readings, debug code or simply get the answer. This project uses 50,000 synthetic student records to explore how weekly AI use and its purpose relate to burnout risk and retention scores within the dataset.
 					</p>
+					<p>Data source: <a class="inline" href="https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students">Impact of Ai on Students</a> by Lavesh Jadon (Kaggle, version 1, CC0). Each record is a simulated student profile.</p>
 					<p>
 						We follow three measures. <strong>Weekly GenAI hours</strong> is how many hours a student spends with AI tools per week. <strong>Burnout risk</strong> is classified as low, medium or high. <strong>Skill retention</strong> is a score from 0 to 100 describing how much of what was studied the student actually keeps. Throughout the page, every chart can be hovered for exact values.
 					</p>
 				</section>
 
-				<!-- ===== visualization 1: overview ===== -->
-				<section>
-					<h4>How much is too much?</h4>
-					<div class="rq">
-						<span class="rq_label">Research questions</span>
-						<ol>
-							<li>How does burnout risk change as weekly AI hours increase?</li>
-							<li>Is there a usage level beyond which skill retention starts to drop?</li>
-						</ol>
-					</div>
-					<p>
-						The overview chart groups students by how many hours they spend with AI each week.
-					</p>
-
-					<div class="toggle" role="tablist">
-						<button id="button-id1" class="active" aria-selected="true">Burnout risk</button>
-						<button id="button-id2" aria-selected="false">Skill retention</button>
-					</div>
-
+				<section id="usage-distribution">
+					<h4>Weekly AI use among students</h4>
+					<p>Each bar shows the share of all records in one weekly AI-use band. The three blue bars show that 69.5% of records fall in the bands up to 10 hours a week.</p>
 					<figure class="figure">
-						<object type="image/svg+xml" data="assets/dataviz/viz_01.svg" id="dv-box" class="dataviz" aria-label="Burnout risk by weekly hours of generative AI use"></object>
-						<figcaption id="dv-caption">Share of students at each burnout risk level, by weekly hours of generative AI use (n = 50'000).</figcaption>
+						<div class="chart-scroll" role="region" tabindex="0" aria-label="Weekly AI use chart">
+							<object type="image/svg+xml" data="assets/dataviz/viz_05.svg" class="dataviz dataviz-compact" aria-label="Weekly AI use among students">
+								<img src="assets/images/viz_05.png" alt="Share of all 50,000 records by weekly AI use. 0–2 hours: 21.5%; 2–5: 23.7%; 5–10: 24.3%; 10–15: 13.4%; 15–20: 7.1%; 20–30: 6.8%; 30–40: 3.2%.">
+							</object>
+						</div>
+						<figcaption>Weekly generative AI use in the project dataset (50,000 records).</figcaption>
 					</figure>
-
-					<h5>Results and discussion</h5>
-					<p>
-						Burnout risk rises steadily with AI hours. Among students who use AI for less than two hours a week, 9% are at high risk; at 10–15 hours it is 34%, and among the heaviest users (30–40 hours) it reaches 90%. There is no plateau: every extra block of hours comes with a larger high-risk share.
-					</p>
-					<p>
-						Skill retention behaves differently. It stays almost flat, between 75 and 77, up to about 22 hours a week, with its highest point at 8–10 hours. Beyond roughly 25 hours it drops to around 65–67, and the band showing the middle half of students becomes wider, meaning outcomes become less predictable.
-					</p>
-					<p>
-						So moderate use does not appear to cost students their learning, but it is already linked with higher burnout risk. The question then becomes whether the students who use AI a lot are all doing the same thing with it.
-					</p>
-
+					<p>The 30–40 hour band accounts for 3.2% of the dataset (1,604 records). The next chart uses the same hour bands to compare average skill retention across five ways of using AI.</p>
 					<div class="download download_small">
+						<div><a href="assets/dataviz/protocols/05/index.html">Visualization protocol</a></div>
 						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
 					</div>
 				</section>
@@ -113,59 +87,108 @@
 					<h4>It is not only how much, but how</h4>
 					<div class="rq">
 						<span class="rq_label">Research question</span>
-						<ol start="3">
+						<ol>
 							<li>Which ways of using AI keep skill retention high at heavy usage, and which collapse?</li>
 						</ol>
 					</div>
 					<p>
-						This heatmap splits the overview by each student's main use of AI. Red cells are below the all-student average retention (75.8), blue cells above it.
+						This heatmap groups records by weekly hours and main use of AI. Red cells are below the all-student average retention (75.8), blue cells above it.
 					</p>
 
 					<figure class="figure">
-						<object type="image/svg+xml" data="assets/dataviz/viz_03.svg" class="dataviz" aria-label="Skill retention by main AI use case and weekly hours"></object>
+						<div class="chart-scroll" role="region" tabindex="0" aria-label="Skill retention heatmap">
+							<object type="image/svg+xml" data="assets/dataviz/viz_03.svg" class="dataviz" aria-label="Skill retention by main AI use case and weekly hours"></object>
+						</div>
 						<figcaption>Average skill retention by main AI use case and weekly hours of use.</figcaption>
 					</figure>
 
 					<h5>Results and discussion</h5>
 					<p>
-						Below 15 hours a week the use case hardly matters: every row sits between 75 and 79. The differences appear only with heavy use. At 30–40 hours, students who mainly use AI for debugging still score 70, while those who mainly use it to get direct answers fall to 46, thirty points below average.
+						Through the 10–15 hour band, group means range from about 75 to 79. The differences are larger in the heavier-use bands. At 30–40 hours, the average is 70.4 for debugging and 45.9 for getting direct answers, 29.9 points below the overall average.
 					</p>
 					<p>
 						Direct answers is also the only use case that starts to drop early, already at 15–20 hours (70). A plausible reading is that tasks where the student still has to think, such as fixing their own code or developing ideas, keep them engaged, while copying finished answers skips the learning step. The data shows the association, not the cause.
 					</p>
 					<p>
-						If the type of use matters, so might the skill of the user. The last chart looks at prompt-engineering experience.
+						The next chart compares retention by prompt-engineering skill within each use case.
 					</p>
 
 					<div class="download download_small">
+						<div><a href="assets/dataviz/protocols/03/index.html">Heatmap protocol</a></div>
 						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
 					</div>
 				</section>
 
 				<!-- ===== visualization 3: detail ===== -->
 				<section>
-					<h4>Skill beats hours</h4>
+					<h4>Skill retention by prompting experience</h4>
 					<div class="rq">
 						<span class="rq_label">Research question</span>
-						<ol start="4">
-							<li>Does prompt-engineering skill change skill retention within each use case?</li>
+						<ol start="2">
+							<li>How does average skill retention vary by prompting experience within each use case?</li>
 						</ol>
 					</div>
 
 					<figure class="figure">
-						<object type="image/svg+xml" data="assets/dataviz/viz_04.svg" class="dataviz" aria-label="Skill retention by use case and prompt-engineering skill"></object>
+						<div class="chart-scroll" role="region" tabindex="0" aria-label="Prompt-engineering skill chart">
+							<object type="image/svg+xml" data="assets/dataviz/viz_04.svg" class="dataviz" aria-label="Skill retention by use case and prompt-engineering skill"></object>
+						</div>
 						<figcaption>Average skill retention by main AI use case and self-reported prompt-engineering skill.</figcaption>
 					</figure>
 
 					<h5>Results and discussion</h5>
 					<p>
-						In every use case, advanced users retain more than beginners, by about 8 to 9 points. Debugging stands out: advanced users score 88 against 71 for beginners, a gap of 17.5 points and the highest score anywhere in the dataset.
+						Average retention is higher among advanced users than beginners in every use case. The gap is about 8–9 points in four use cases and 17.5 points for debugging, where the average is 88.4 for advanced users and 70.9 for beginners. The chart combines all weekly hour bands.
 					</p>
 					<p>
-						Using several tools points the same way: students who use one AI tool average 73, those who use five average 80. Together with the heatmap, this suggests that students who treat AI as an instrument they actively steer keep more of what they learn than students who treat it as an answer machine.
+						Using several tools points the same way: students who use one AI tool average 73, those who use five average 80. Both comparisons describe associations in the synthetic records.
 					</p>
 
 					<div class="download download_small">
+						<div><a href="assets/dataviz/protocols/04/index.html">Prompting experience protocol</a></div>
+						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
+					</div>
+				</section>
+
+				<section>
+					<h4>How much is too much?</h4>
+					<div class="rq">
+						<span class="rq_label">Research questions</span>
+						<ol start="3">
+							<li>Is there a usage level beyond which skill retention starts to drop?</li>
+							<li>How does burnout risk change as weekly AI hours increase?</li>
+						</ol>
+					</div>
+					<p>
+						The overview chart groups students by how many hours they spend with AI each week.
+					</p>
+
+					<div class="toggle" role="tablist">
+						<button id="button-id2" class="active" aria-selected="true">Skill retention</button>
+						<button id="button-id1" aria-selected="false">Burnout risk</button>
+					</div>
+
+					<figure class="figure">
+						<div class="chart-scroll" role="region" tabindex="0" aria-label="Overview chart">
+							<object type="image/svg+xml" data="assets/dataviz/viz_02.svg" id="dv-box" class="dataviz" aria-label="Skill retention by weekly hours of generative AI use"></object>
+						</div>
+						<figcaption id="dv-caption">Average skill retention score by weekly hours of generative AI use, in 2-hour groups. The band shows the middle 50% of students.</figcaption>
+					</figure>
+
+					<h5>Results and discussion</h5>
+					<p>
+						Average skill retention is about 75–77 through the 20–22 hour band. It peaks at 77.3 in the 8–10 hour band and reaches 65.1 in the 38–40 hour band. The middle half of scores spans a wider range in the final band.
+					</p>
+
+					<p>
+						The share of records at high burnout risk is higher in each successive hour band. It rises from 8.9% at 0–2 hours to 34.1% at 10–15 hours and 89.8% at 30–40 hours.
+					</p>
+					<p>
+						The 89.8% is calculated within the 30–40 hour group, which accounts for 3.2% of all records.
+					</p>
+					<div class="download download_small">
+						<div><a href="assets/dataviz/protocols/02/index.html">Skill retention protocol</a></div>
+						<div><a href="assets/dataviz/protocols/01/index.html">Burnout risk protocol</a></div>
 						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
 					</div>
 				</section>
@@ -174,10 +197,10 @@
 				<section>
 					<h4>Conclusion</h4>
 					<p>
-						Across the three charts, a consistent picture appears. Burnout risk climbs with every extra hour of AI use, while skill retention holds up until around 20 hours a week and then falls. Below that point, how students use AI barely changes their retention; above it, the way they use it becomes decisive, and getting direct answers is by far the weakest habit.
+						In this synthetic dataset, the share of records at high burnout risk rises across the hour bands, and average retention scores decline in the heavier-use bands. At 30–40 hours, getting direct answers has the lowest average retention among the five use cases.
 					</p>
 					<p>
-						For a student, the practical message is to keep AI use moderate, use it for tasks where you still do the thinking, and invest in learning to use it well.
+						These patterns suggest questions for a future study with observed student data, including whether different uses are associated with retention at similar levels of use, how perceived dependency varies with weekly hours, and whether institutional policy is associated with anxiety or burnout.
 					</p>
 				</section>
 
@@ -187,7 +210,7 @@
 
 					<h5>1. Communication goal</h5>
 					<p>
-						We want to help university students understand at what point heavy generative-AI use stops paying off and starts to come with burnout and weaker learning, and that how they use AI matters as much as how much.
+						We want to help university students explore how the amount and purpose of generative AI use relate to burnout risk and learning in this simulated dataset.
 					</p>
 
 					<h5>2. Target audience</h5>
@@ -200,7 +223,7 @@
 							<dt>Goals</dt>
 							<dd>Pass her exams without burning out, and know whether her AI habits are helping or hurting her learning.</dd>
 							<dt>Knowledge of the topic</dt>
-							<dd>Uses ChatGPT and similar tools several hours a week; knows the debate around AI in education from news and class, but not the data.</dd>
+							<dd>Uses generative AI tools several hours a week; knows the debate around AI in education from news and class, but not the data.</dd>
 							<dt>Data literacy</dt>
 							<dd>Medium. Reads bar and line charts easily; needs short guidance for heatmaps and scores.</dd>
 							<dt>Context of use</dt>
@@ -216,25 +239,23 @@
 							<ol>
 								<li>How does burnout risk change as weekly AI hours increase?</li>
 								<li>Is there a usage level beyond which skill retention starts to drop?</li>
-								<li>How does perceived AI dependency grow with weekly hours?</li>
 							</ol>
 						</div>
 						<div>
 							<span class="rq_label">Detail visualization</span>
 							<ol>
 								<li>Which ways of using AI keep skill retention high at heavy usage, and which collapse?</li>
-								<li>Does prompt-engineering skill change skill retention within each use case?</li>
-								<li>Is the institution's AI policy (ban, allowed, encouraged) linked to exam anxiety and burnout?</li>
+								<li>How does average skill retention vary by prompting experience within each use case?</li>
 							</ol>
 						</div>
 					</div>
 
 					<h5>4. Preliminary dataset</h5>
 					<p>
-						<strong>Main source:</strong> <a class="inline" href="#" title="Link to be added">AI Student Impact dataset (Kaggle, link to be added)</a>, 50'000 rows × 16 columns, no missing values and no duplicates. Fields used: weekly GenAI hours, primary use case, prompt-engineering skill, tool diversity, burnout risk level, skill retention score, perceived AI dependency, institutional policy and exam anxiety.
+						<strong>Main source:</strong> <a class="inline" href="https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students">Impact of Ai on Students</a> by Lavesh Jadon (Kaggle, version 1, CC0), 50'000 rows × 16 columns, no missing values and no duplicates. Fields used: weekly GenAI hours, primary use case, prompt-engineering skill, tool diversity, burnout risk level, skill retention score, perceived AI dependency, institutional policy and exam anxiety.
 					</p>
 					<p>
-						<strong>Preprocessing:</strong> weekly hours grouped into seven bands (0–2, 2–5, 5–10, 10–15, 15–20, 20–30, 30–40) and, for the line chart, into 2-hour steps; averages and shares computed per group with pandas. 448 students report exactly 40 hours, which looks like a cap in the data, so the last band may contain heavier users too.
+						<strong>Preprocessing:</strong> weekly hours grouped into seven bands (0–2, 2–5, 5–10, 10–15, 15–20, 20–30, 30–40) and, for the line chart, into 2-hour steps; averages and shares computed per group with pandas. 448 synthetic records have exactly 40 hours, the upper limit in the file.
 					</p>
 					<p>
 						<strong>Possible complementary sources</strong> to compare against real-world survey data: national student wellbeing surveys and published studies on AI use in higher education (to be selected).
@@ -254,7 +275,7 @@
 
 					<h5>Limitations</h5>
 					<p>
-						The dataset does not document how the data was collected, and some relationships are unusually clean for survey data, so it may be simulated. We treat the results as illustrative patterns rather than proof. All charts show associations; they cannot tell whether AI use causes burnout or whether stressed students turn to AI more.
+						The data are described as synthetic in the <a class="inline" href="https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students/provenance">Kaggle provenance documentation</a>. The charts illustrate relationships within simulated records. They cannot establish how common these patterns are among university students, identify a safe number of weekly hours or demonstrate causal effects.
 					</p>
 				</section>
 			</article>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 486" width="600" height="486" role="img" aria-labelledby="t d" font-family="Arial, sans-serif">
+<title id="t">Weekly AI use among students</title>
+<desc id="d">Horizontal bars show each band's percentage of all 50,000 records. The first three bands are highlighted and exact counts appear on the right.</desc>
+<style>
+  text { fill: #191919; font-size: 17px; }
+  .muted { fill: #666666; }
+  .small { font-size: 15px; }
+  .tiny { font-size: 14px; }
+  .bold { font-weight: 700; }
+  .grid { stroke: #e3e3e3; stroke-width: 1; }
+  .axis { stroke: #bdbdbd; stroke-width: 1; }
+  .mark { transition: opacity .15s; }
+  svg:has(.usage-row:hover) .usage-row:not(:hover),
+  svg:has(.usage-row:focus-visible) .usage-row:not(:focus-visible) { opacity: .4; }
+  .usage-row:focus-visible .usage-bar { stroke: #191919; stroke-width: 2; }
+</style>
+<rect width="600" height="486" fill="#fbfbfb"/>
+<text x="18" y="35" class="bold" style="font-size:25px">Weekly AI use among students</text>
+<text x="18" y="64" class="muted" style="font-size:17px">Share by hours per week · 50'000 records</text>
+<text x="18" y="99" class="small bold">Hours/week</text>
+<text x="577" y="99" class="small bold" text-anchor="end">Records</text>
+<line class="axis" x1="115.0" x2="115.0" y1="116" y2="417"/><text x="115.0" y="440" text-anchor="middle" class="small muted">0%</text>
+<line class="grid" x1="178.6" x2="178.6" y1="116" y2="417"/><text x="178.6" y="440" text-anchor="middle" class="small muted">5%</text>
+<line class="grid" x1="242.2" x2="242.2" y1="116" y2="417"/><text x="242.2" y="440" text-anchor="middle" class="small muted">10%</text>
+<line class="grid" x1="305.8" x2="305.8" y1="116" y2="417"/><text x="305.8" y="440" text-anchor="middle" class="small muted">15%</text>
+<line class="grid" x1="369.4" x2="369.4" y1="116" y2="417"/><text x="369.4" y="440" text-anchor="middle" class="small muted">20%</text>
+<line class="grid" x1="433.0" x2="433.0" y1="116" y2="417"/><text x="433.0" y="440" text-anchor="middle" class="small muted">25%</text>
+<g class="usage-row mark" tabindex="0" aria-label="0–2 hours/week · 21.5% of all records (10'740 records)"><title>0–2 hours/week · 21.5% of all records (10'740 records)</title><rect x="10" y="116" width="580" height="43" fill="transparent"/><text x="18" y="143" style="font-size:17px">0–2</text><rect x="115" y="124" width="273.2" height="26" rx="2" fill="#225c9f" class="usage-bar"/><text x="396.2" y="143" class="bold">21.5%</text><text x="577" y="143" text-anchor="end" class="muted">10'740</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="2–5 hours/week · 23.7% of all records (11'852 records)"><title>2–5 hours/week · 23.7% of all records (11'852 records)</title><rect x="10" y="159" width="580" height="43" fill="transparent"/><text x="18" y="186" style="font-size:17px">2–5</text><rect x="115" y="167" width="301.5" height="26" rx="2" fill="#225c9f" class="usage-bar"/><text x="424.5" y="186" class="bold">23.7%</text><text x="577" y="186" text-anchor="end" class="muted">11'852</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="5–10 hours/week · 24.3% of all records (12'173 records)"><title>5–10 hours/week · 24.3% of all records (12'173 records)</title><rect x="10" y="202" width="580" height="43" fill="transparent"/><text x="18" y="229" style="font-size:17px">5–10</text><rect x="115" y="210" width="309.7" height="26" rx="2" fill="#225c9f" class="usage-bar"/><text x="432.7" y="229" class="bold">24.3%</text><text x="577" y="229" text-anchor="end" class="muted">12'173</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="10–15 hours/week · 13.4% of all records (6'701 records)"><title>10–15 hours/week · 13.4% of all records (6'701 records)</title><rect x="10" y="245" width="580" height="43" fill="transparent"/><text x="18" y="272" style="font-size:17px">10–15</text><rect x="115" y="253" width="170.5" height="26" rx="2" fill="#8b98a7" class="usage-bar"/><text x="293.5" y="272" class="bold">13.4%</text><text x="577" y="272" text-anchor="end" class="muted">6'701</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="15–20 hours/week · 7.1% of all records (3'528 records)"><title>15–20 hours/week · 7.1% of all records (3'528 records)</title><rect x="10" y="288" width="580" height="43" fill="transparent"/><text x="18" y="315" style="font-size:17px">15–20</text><rect x="115" y="296" width="89.8" height="26" rx="2" fill="#8b98a7" class="usage-bar"/><text x="212.8" y="315" class="bold">7.1%</text><text x="577" y="315" text-anchor="end" class="muted">3'528</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="20–30 hours/week · 6.8% of all records (3'402 records)"><title>20–30 hours/week · 6.8% of all records (3'402 records)</title><rect x="10" y="331" width="580" height="43" fill="transparent"/><text x="18" y="358" style="font-size:17px">20–30</text><rect x="115" y="339" width="86.5" height="26" rx="2" fill="#8b98a7" class="usage-bar"/><text x="209.5" y="358" class="bold">6.8%</text><text x="577" y="358" text-anchor="end" class="muted">3'402</text></g>
+<g class="usage-row mark" tabindex="0" aria-label="30–40 hours/week · 3.2% of all records (1'604 records)"><title>30–40 hours/week · 3.2% of all records (1'604 records)</title><rect x="10" y="374" width="580" height="43" fill="transparent"/><text x="18" y="401" style="font-size:17px">30–40</text><rect x="115" y="382" width="40.8" height="26" rx="2" fill="#8b98a7" class="usage-bar"/><text x="163.8" y="401" class="bold">3.2%</text><text x="577" y="401" text-anchor="end" class="muted">1'604</text></g>
+<text x="274.0" y="467" text-anchor="middle" class="muted">Share of all dataset records</text>
+</svg>

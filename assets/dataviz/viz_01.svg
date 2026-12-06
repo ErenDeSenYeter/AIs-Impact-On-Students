@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="t d" font-family="Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="t d" font-family="Arial, sans-serif">
 <title id="t">Burnout risk by weekly hours of generative AI use</title>
 <desc id="d">100% stacked columns. Share of students at high burnout risk rises from 9% at 0-2 hours per week to 90% at 30-40 hours per week.</desc>
 <style>
-  text { fill: #191919; font-size: 15px; }
+  text { fill: #191919; font-size: 17px; }
   .muted { fill: #666666; }
-  .small { font-size: 13px; }
-  .tiny { font-size: 12px; }
+  .small { font-size: 15px; }
+  .tiny { font-size: 14px; }
   .bold { font-weight: 700; }
   .grid { stroke: #e3e3e3; stroke-width: 1; }
   .axis { stroke: #bdbdbd; stroke-width: 1; }
@@ -14,7 +14,7 @@
   svg:hover .col:hover { opacity: 1; }
 </style>
 <rect width="1000" height="600" fill="#fbfbfb"/>
-<text x="70" y="34" class="bold" style="font-size:20px">The more hours with AI, the higher the burnout risk</text>
+<text x="70" y="34" class="bold" style="font-size:24px">The more hours with AI, the higher the burnout risk</text>
 <text x="70" y="60" class="muted">Share of students by burnout risk level, grouped by weekly hours spent using generative AI</text>
 <rect x="70" y="78" width="14" height="14" rx="3" fill="#9b1c1f"/><text x="90" y="90" class="small">High risk</text>
 <rect x="180" y="78" width="14" height="14" rx="3" fill="#e2533f"/><text x="200" y="90" class="small">Medium risk</text>
