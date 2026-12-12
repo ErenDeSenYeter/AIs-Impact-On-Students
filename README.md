@@ -4,7 +4,7 @@ Teacher Giovanni Profeta
 
 
 # Smart Shortcut or Burnout Route?
-Authors: [Eren Arisoy](https://github.com/ErenDeSenYeter)
+Authors: [Eren Arisoy](https://github.com/ErenDeSenYeter), Leonardo Bonetti, Isaia Dellatorre, Isaac Nathanael Gragasin, Moyinoluwa Folakemi Samuel
 
 [Smart Shortcut or Burnout Route?](https://erendesenyeter.github.io/AIs-Impact-On-Students/)
 
@@ -61,7 +61,7 @@ All charts are generated with `python3 scripts/make_charts.py`; the aggregated t
 
 
 ## Data visualizations
-The page opens with weekly usage, continues with two detail visualizations and ends with an overview that switches between retention and burnout.
+The page opens with weekly usage, continues with an overview that switches between burnout and retention, and ends with two detail visualizations.
 
 ### Introduction. Weekly AI use among students
 Horizontal bars show each band’s share of all 50,000 records, with exact counts at right. Together, the first three bands account for 69.5% of the dataset.
@@ -70,37 +70,37 @@ Horizontal bars show each band’s share of all 50,000 records, with exact count
 
 [Protocol](assets/dataviz/protocols/05/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
 
-### 1. Skill retention by use case and weekly AI hours (detail)
-Heatmap. At 30–40 hours, debugging users still score 70 while direct-answer users fall to 46.
-
-[<img src="assets/images/viz_03.png" width="800" alt="Skill retention by use case and hours">](assets/dataviz/viz_03.svg)
-
-[Protocol](assets/dataviz/protocols/03/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
-
-### 2. Skill retention by use case and prompt skill (detail)
-Dumbbell chart. The advanced group averages 8–9 points more than beginners in four use cases. For debugging, the gap is 17.5 points.
-
-[<img src="assets/images/viz_04.png" width="800" alt="Skill retention by use case and prompt skill">](assets/dataviz/viz_04.svg)
-
-[Protocol](assets/dataviz/protocols/04/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
-
-### 3. Skill retention by weekly AI hours (overview, first view)
-Line with interquartile band. Retention stays between 75 and 77 up to about 22 hours a week, then falls to around 65–67.
-
-[<img src="assets/images/viz_02.png" width="800" alt="Skill retention by weekly AI hours">](assets/dataviz/viz_02.svg)
-
-[Protocol](assets/dataviz/protocols/02/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
-
-### 4. Burnout risk by weekly AI hours (overview, second view)
+### 1. Burnout risk by weekly AI hours (overview, first view)
 100% stacked columns. The share of students at high burnout risk grows from 9% (0–2 h) to 34% (10–15 h) and 90% (30–40 h).
 
 [<img src="assets/images/viz_01.png" width="800" alt="Burnout risk by weekly AI hours">](assets/dataviz/viz_01.svg)
 
 [Protocol](assets/dataviz/protocols/01/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
 
+### 2. Skill retention by weekly AI hours (overview, second view)
+Line with interquartile band. Retention stays between 75 and 77 up to about 22 hours a week, then falls to around 65–67.
+
+[<img src="assets/images/viz_02.png" width="800" alt="Skill retention by weekly AI hours">](assets/dataviz/viz_02.svg)
+
+[Protocol](assets/dataviz/protocols/02/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
+### 3. Skill retention by use case and weekly AI hours (detail)
+Heatmap. At 30–40 hours, debugging users still score 70 while direct-answer users fall to 46.
+
+[<img src="assets/images/viz_03.png" width="800" alt="Skill retention by use case and hours">](assets/dataviz/viz_03.svg)
+
+[Protocol](assets/dataviz/protocols/03/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
+### 4. Skill retention by use case and prompt skill (detail)
+Dumbbell chart. The advanced group averages 8–9 points more than beginners in four use cases. For debugging, the gap is 17.5 points.
+
+[<img src="assets/images/viz_04.png" width="800" alt="Skill retention by use case and prompt skill">](assets/dataviz/viz_04.svg)
+
+[Protocol](assets/dataviz/protocols/04/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
+
 ### Low-fidelity sketches
-[<img src="assets/images/sketches/sketch_01_overview.png" width="400" alt="Sketch 1">]()
-[<img src="assets/images/sketches/sketch_02_detail.png" width="400" alt="Sketch 2">]()
+[<img src="assets/images/sketches/sketch_01_overview.png" width="400" alt="Sketch 1">](assets/images/sketches/sketch_01_overview.png)
+[<img src="assets/images/sketches/sketch_02_detail.png" width="400" alt="Sketch 2">](assets/images/sketches/sketch_02_detail.png)
 
 
 ## Key findings

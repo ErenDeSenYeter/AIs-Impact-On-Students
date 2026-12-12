@@ -112,7 +112,7 @@ css = """  svg:hover .col { opacity: .4; }
 s = svg_open(W, H, "Burnout risk by weekly hours of generative AI use",
              "100% stacked columns. Share of students at high burnout risk rises from 9% "
              "at 0-2 hours per week to 90% at 30-40 hours per week.", css)
-s += f'<text x="{L}" y="34" class="bold" style="font-size:24px">The more hours with AI, the higher the burnout risk</text>\n'
+s += f'<text x="{L}" y="34" class="bold" style="font-size:24px">High burnout risk is far more common among heavy AI users</text>\n'
 s += f'<text x="{L}" y="60" class="muted">Share of students by burnout risk level, grouped by weekly hours spent using generative AI</text>\n'
 # legend
 lx = L
