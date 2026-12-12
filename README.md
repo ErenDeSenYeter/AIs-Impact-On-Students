@@ -99,8 +99,8 @@ Line with interquartile band. Retention stays between 75 and 77 up to about 22 h
 [Protocol](assets/dataviz/protocols/01/index.html) · [Dataset and metadata](assets/dataviz/dataset+metadata.zip)
 
 ### Low-fidelity sketches
-[<img src="assets/images/sketches/sketch_01_overview.png" width="400" alt="Sketch 1">]()
-[<img src="assets/images/sketches/sketch_02_detail.png" width="400" alt="Sketch 2">]()
+[<img src="assets/images/sketches/sketch_01_overview.png" width="400" alt="Sketch 1">](assets/images/sketches/sketch_01_overview.png)
+[<img src="assets/images/sketches/sketch_02_detail.png" width="400" alt="Sketch 2">](assets/images/sketches/sketch_02_detail.png)
 
 
 ## Key findings
