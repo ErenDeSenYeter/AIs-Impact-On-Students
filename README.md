@@ -4,7 +4,7 @@ Teacher Giovanni Profeta
 
 
 # Smart Shortcut or Burnout Route?
-Authors: [Eren Arisoy](https://github.com/ErenDeSenYeter)
+Authors: [Eren Arisoy](https://github.com/ErenDeSenYeter), Leonardo Bonetti, Isaia Dellatorre, Isaac Nathanael Gragasin, Moyinoluwa Folakemi Samuel
 
 [Smart Shortcut or Burnout Route?](https://erendesenyeter.github.io/AIs-Impact-On-Students/)
 
