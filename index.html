@@ -75,9 +75,55 @@
 						</div>
 						<figcaption>Weekly generative AI use in the project dataset (50,000 records).</figcaption>
 					</figure>
-					<p>The 30–40 hour band accounts for 3.2% of the dataset (1,604 records). The next chart uses the same hour bands to compare average skill retention across five ways of using AI.</p>
+					<p>The 30–40 hour band accounts for 3.2% of the dataset (1,604 records). The next chart uses the same hour bands to show how burnout risk and skill retention change with weekly AI use.</p>
 					<div class="download download_small">
 						<div><a href="assets/dataviz/protocols/05/index.html">Visualization protocol</a></div>
+						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
+					</div>
+				</section>
+
+				<!-- ===== visualization 1: overview ===== -->
+				<section>
+					<h4>How much is too much?</h4>
+					<div class="rq">
+						<span class="rq_label">Research questions</span>
+						<ol>
+							<li>How does burnout risk change as weekly AI hours increase?</li>
+							<li>Is there a usage level beyond which skill retention starts to drop?</li>
+						</ol>
+					</div>
+					<p>
+						The overview chart groups students by how many hours they spend with AI each week.
+					</p>
+
+					<div class="toggle" role="tablist">
+						<button id="button-id1" class="active" aria-selected="true">Burnout risk</button>
+						<button id="button-id2" aria-selected="false">Skill retention</button>
+					</div>
+
+					<figure class="figure">
+						<div class="chart-scroll" role="region" tabindex="0" aria-label="Overview chart">
+							<object type="image/svg+xml" data="assets/dataviz/viz_01.svg" id="dv-box" class="dataviz" aria-label="Burnout risk by weekly hours of generative AI use"></object>
+						</div>
+						<figcaption id="dv-caption">Share of students at each burnout risk level, by weekly hours of generative AI use (n = 50'000).</figcaption>
+					</figure>
+
+					<h5>Results and discussion</h5>
+					<p>
+						The share of records at high burnout risk is higher in each successive hour band. It rises from 8.9% at 0–2 hours to 34.1% at 10–15 hours and 89.8% at 30–40 hours.
+					</p>
+					<p>
+						The 89.8% is calculated within the 30–40 hour group, which accounts for 3.2% of all records.
+					</p>
+					<p>
+						Switch to <strong>Skill retention</strong> for the second view. Average skill retention is about 75–77 through the 20–22 hour band. It peaks at 77.3 in the 8–10 hour band and reaches 65.1 in the 38–40 hour band. The middle half of scores spans a wider range in the final band.
+					</p>
+					<p>
+						Hours alone do not tell the whole story. The next chart splits skill retention by the main way students use AI.
+					</p>
+					<div class="download download_small">
+						<div><a href="assets/dataviz/protocols/01/index.html">Burnout risk protocol</a></div>
+						<div><a href="assets/dataviz/protocols/02/index.html">Skill retention protocol</a></div>
 						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
 					</div>
 				</section>
@@ -87,7 +133,7 @@
 					<h4>It is not only how much, but how</h4>
 					<div class="rq">
 						<span class="rq_label">Research question</span>
-						<ol>
+						<ol start="3">
 							<li>Which ways of using AI keep skill retention high at heavy usage, and which collapse?</li>
 						</ol>
 					</div>
@@ -124,7 +170,7 @@
 					<h4>Skill retention by prompting experience</h4>
 					<div class="rq">
 						<span class="rq_label">Research question</span>
-						<ol start="2">
+						<ol start="4">
 							<li>How does average skill retention vary by prompting experience within each use case?</li>
 						</ol>
 					</div>
@@ -146,49 +192,6 @@
 
 					<div class="download download_small">
 						<div><a href="assets/dataviz/protocols/04/index.html">Prompting experience protocol</a></div>
-						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
-					</div>
-				</section>
-
-				<section>
-					<h4>How much is too much?</h4>
-					<div class="rq">
-						<span class="rq_label">Research questions</span>
-						<ol start="3">
-							<li>Is there a usage level beyond which skill retention starts to drop?</li>
-							<li>How does burnout risk change as weekly AI hours increase?</li>
-						</ol>
-					</div>
-					<p>
-						The overview chart groups students by how many hours they spend with AI each week.
-					</p>
-
-					<div class="toggle" role="tablist">
-						<button id="button-id2" class="active" aria-selected="true">Skill retention</button>
-						<button id="button-id1" aria-selected="false">Burnout risk</button>
-					</div>
-
-					<figure class="figure">
-						<div class="chart-scroll" role="region" tabindex="0" aria-label="Overview chart">
-							<object type="image/svg+xml" data="assets/dataviz/viz_02.svg" id="dv-box" class="dataviz" aria-label="Skill retention by weekly hours of generative AI use"></object>
-						</div>
-						<figcaption id="dv-caption">Average skill retention score by weekly hours of generative AI use, in 2-hour groups. The band shows the middle 50% of students.</figcaption>
-					</figure>
-
-					<h5>Results and discussion</h5>
-					<p>
-						Average skill retention is about 75–77 through the 20–22 hour band. It peaks at 77.3 in the 8–10 hour band and reaches 65.1 in the 38–40 hour band. The middle half of scores spans a wider range in the final band.
-					</p>
-
-					<p>
-						The share of records at high burnout risk is higher in each successive hour band. It rises from 8.9% at 0–2 hours to 34.1% at 10–15 hours and 89.8% at 30–40 hours.
-					</p>
-					<p>
-						The 89.8% is calculated within the 30–40 hour group, which accounts for 3.2% of all records.
-					</p>
-					<div class="download download_small">
-						<div><a href="assets/dataviz/protocols/02/index.html">Skill retention protocol</a></div>
-						<div><a href="assets/dataviz/protocols/01/index.html">Burnout risk protocol</a></div>
 						<div><a href="assets/dataviz/dataset+metadata.zip" title="Download dataset">↓ Download the dataset (1.2 MB)</a></div>
 					</div>
 				</section>
