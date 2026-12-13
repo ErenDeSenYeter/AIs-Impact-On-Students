@@ -98,6 +98,7 @@ overall = df["Skill_Retention_Score"].mean()
 burn = (pd.crosstab(df["hours_bin"], df["Burnout_Risk_Level"])
         [["High", "Medium", "Low"]])
 burn_n = burn.sum(axis=1)
+assert (burn_n >= 200).all(), f"Group below 200 threshold: {burn_n.to_dict()}"
 burn_pct = burn.div(burn_n, axis=0) * 100
 burn_pct.round(1).assign(n_students=burn_n).to_csv(
     os.path.join(PROC, "viz_01_burnout_by_hours.tsv"), sep="\t")
