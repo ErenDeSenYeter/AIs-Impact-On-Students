@@ -1,0 +1,355 @@
+
+
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap");
+
+:root {
+	--night: #0f1724;
+	--surface: #172233;
+	--surface-2: #1f2d42;
+	--edge: #2c3b52;
+	--text: #dde4ee;
+	--muted: #98a6b9;
+	--ember: #f0625a;      /* burnout / high use */
+	--cool: #5aa9ff;       /* retention / low use */
+	--link: #8cc2ff;
+	--chart-card: #eef1f6;
+	--serif: "Newsreader", Georgia, "Times New Roman", serif;
+	--sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+	--heat: linear-gradient(90deg, var(--cool), var(--ember));
+}
+
+/* ---- base ---- */
+
+html {
+	background: var(--night);
+}
+body {
+	background: var(--night);
+	color: var(--text);
+	font-family: var(--serif);
+	-webkit-font-smoothing: antialiased;
+}
+::selection {
+	background: #2f5d94;
+	color: #fff;
+}
+a {
+	color: var(--link);
+}
+hr {
+	opacity: 1;
+	border: none;
+	border-top: 1px solid var(--edge);
+}
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--cool);
+	outline-offset: 3px;
+}
+
+/* ---- top bar ---- */
+
+#topbar {
+	background: rgb(15 23 36 / 0.9);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--text);
+	box-shadow: none;
+	border-bottom: 1px solid var(--edge);
+	font-family: var(--sans);
+	font-size: 0.95rem;
+}
+#topbar a {
+	color: var(--muted);
+}
+#topbar a:hover {
+	color: var(--text);
+	text-decoration: none;
+}
+
+/* ---- header ---- */
+
+.kicker {
+	font-family: var(--sans);
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--ember);
+}
+.data-story > header h1 {
+	font-family: var(--serif);
+	font-size: clamp(2.4rem, 6vw, 4rem);
+	font-weight: 600;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+	color: #f4f7fb;
+	margin-bottom: 1rem;
+	text-wrap: balance;
+}
+.data-story > header h2 {
+	font-family: var(--serif);
+	font-weight: 400;
+	line-height: 1.35;
+	color: #b9c5d6;
+	text-wrap: balance;
+}
+.data-story > header h3 {
+	font-family: var(--sans);
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+/* ---- dataset at a glance: the cool-to-hot rule is the page's signature ---- */
+
+.stats {
+	width: min(90%, 760px);
+	margin: 0 auto 3rem;
+	padding: 1.75rem 0 1.5rem;
+	gap: 0;
+	border-top: none;
+	border-bottom: 1px solid var(--edge);
+	background-image: var(--heat);
+	background-repeat: no-repeat;
+	background-size: 100% 3px;
+	background-position: top;
+}
+.stats > div {
+	padding: 0 1rem;
+	border-left: 1px solid var(--edge);
+}
+.stats > div:first-child {
+	padding-left: 0;
+	border-left: none;
+}
+.stat_num {
+	font-family: var(--serif);
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: #f4f7fb;
+	font-variant-numeric: lining-nums tabular-nums;
+}
+.stat_label {
+	font-family: var(--sans);
+	font-size: 0.85rem;
+	line-height: 1.35;
+	color: var(--muted);
+}
+
+/* ---- reading text ---- */
+
+.data-story article h4 {
+	font-family: var(--serif);
+	font-size: clamp(1.7rem, 3.2vw, 2.15rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	color: #f4f7fb;
+	margin-top: 0.5rem;
+	text-wrap: balance;
+}
+.data-story article p {
+	max-width: 68ch;
+	line-height: 1.6;
+	color: var(--text);
+	text-wrap: pretty;
+}
+article strong {
+	font-weight: 600;
+	color: #fff;
+}
+article p a {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+article p a:hover {
+	text-decoration-thickness: 2px;
+}
+article section {
+	padding-top: 2rem;
+	margin-bottom: 4.5rem;
+	border-top: 1px solid var(--edge);
+}
+
+/* "Results and discussion" marks where the findings start */
+h5 {
+	font-family: var(--sans);
+	font-size: 1.1rem;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--text);
+	margin: 2.5rem 0 0.75rem;
+}
+h5::before {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: 3px;
+	margin-bottom: 0.75rem;
+	background: var(--heat);
+}
+
+/* ---- project goal (the #abstract box) ---- */
+
+#abstract {
+	background: transparent;
+	color: var(--text);
+	border-left: 3px solid var(--ember);
+	padding: 0.25rem 0 0.25rem 1.25rem;
+	margin: 1rem 0 2.5rem;
+}
+#abstract p {
+	max-width: none;
+	margin: 0;
+	font-family: var(--serif);
+	font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+	line-height: 1.35;
+	color: #f4f7fb;
+}
+
+/* ---- research questions ---- */
+
+.rq,
+.rq_grid > div {
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-left: 3px solid var(--cool);
+	border-radius: 3px;
+	padding: 1rem 1.4rem;
+}
+.rq_label {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--cool);
+}
+.rq ol,
+.rq_grid ol {
+	font-family: var(--serif);
+	font-size: 1.15rem;
+	line-height: 1.5;
+	color: var(--text);
+}
+.rq li::marker,
+.rq_grid li::marker {
+	color: var(--cool);
+	font-weight: 600;
+}
+
+/* ---- charts: light cards on the dark page ---- */
+
+.data-story figure.figure {
+	background: var(--chart-card);
+	border: none;
+	border-radius: 4px;
+	padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.data-story figcaption {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-style: normal;
+	line-height: 1.45;
+	color: #4a5565;
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #cfd6e0;
+}
+
+/* ---- toggle (burnout / retention) ----
+   Own background in both states, so it reads on the dark page
+   or inside the light chart card. */
+
+.toggle {
+	padding: 3px;
+	gap: 3px;
+	border: 1px solid var(--edge);
+	border-radius: 6px;
+	background: var(--surface);
+}
+.toggle button {
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: #b4c0d1;
+	background: transparent;
+	border-radius: 4px;
+	transition: background-color 0.15s, color 0.15s;
+}
+.toggle button + button {
+	border-left: none;
+}
+.toggle button:hover {
+	color: #fff;
+	background: var(--surface-2);
+}
+.toggle button.active {
+	background: var(--cool);
+	color: #0b1220;
+}
+
+/* ---- download / protocol links as quiet buttons ---- */
+
+.download a,
+.download_small a,
+.download_big a {
+	display: inline-block;
+	font-family: var(--sans);
+	font-size: 0.9rem;
+	color: var(--text);
+	text-decoration: none;
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-radius: 4px;
+	padding: 0.45rem 0.8rem;
+}
+.download a:hover,
+.download_small a:hover,
+.download_big a:hover {
+	color: #fff;
+	border-color: var(--cool);
+	text-decoration: none;
+}
+
+/* ---- footer ---- */
+
+footer {
+	border-top-color: var(--edge);
+	font-family: var(--sans);
+	font-size: 0.95rem;
+	line-height: 1.6;
+	color: var(--muted);
+}
+footer p {
+	font-size: 0.95rem;
+}
+footer strong {
+	color: var(--text);
+}
+
+/* ---- small screens ---- */
+
+@media only screen and (max-width: 768px) {
+	.stats {
+		grid-template-columns: 1fr 1fr;
+		row-gap: 1.25rem;
+	}
+	.stats > div:nth-child(odd) {
+		padding-left: 0;
+		border-left: none;
+	}
+	.data-story figure.figure {
+		padding: 0.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toggle button {
+		transition: none;
+	}
+}
