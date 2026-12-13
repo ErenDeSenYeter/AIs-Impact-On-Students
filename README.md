@@ -40,6 +40,13 @@ The main source is [*Impact of Ai on Students*](https://www.kaggle.com/datasets/
 
 The project CSV is byte-identical to Kaggle’s original file, renamed locally. The data are described as synthetic in the [provenance documentation](https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students/provenance). The charts illustrate patterns in simulated records. They cannot establish prevalence among university students, safe usage thresholds or causal effects.
 
+### Visual references
+
+To make the charts accessible for our primary persona (Lena, medium data literacy, reading on laptop or phone), our visual design draws on three editorial data visualization references:
+1. Editorial scrollytelling and progressive disclosure (The Pudding): Single-column narrative pacing with bold takeaway headers, interactive view toggles (Burnout risk vs. Skill retention), and collapsible Visualization protocol notes so technical metadata does not clutter the reading flow.
+2. Benchmark-centered diverging heatmaps (The New York Times — The Upshot): Encoding matrix cells with a two-hue diverging palette centered on the dataset's global mean (75.8 average retention) rather than zero, immediately separating healthy retention (blue) from below-average drop-offs (red).
+3. Connected dot plots for group comparisons (Pew Research Center): Using a dumbbell chart instead of grouped bars to compare Beginner and Advanced prompting skill across use cases, encoding the retention gap directly through the length of the connecting segment.
+
 
 ## Data pre-processing
 Weekly AI hours were grouped into seven bands (0–2, 2–5, 5–10, 10–15, 15–20, 20–30, 30–40) and, for the line chart, into 2-hour steps. Shares and averages were computed per group with pandas, and every group was checked to contain at least 200 students. 448 synthetic records have exactly 40 hours, the upper limit in the file.
